@@ -1804,13 +1804,17 @@ td.cal-entry { /* Daten mit Eintrag */
 /* MARK: =Mobilenav AJAX
 --------------------------------------------------------------- */
 .mobilenav {
-	--_co-mobilenav__clr-icn: var(--clr-min);
-	--_co-mobilenav__clr-btn: var(--clr-neutral-700);
-	--_co-mobilenav__clr-border: var(--clr-neutral-700);
-	--_co-mobilenav__clr-txt: var(--clr-min);
-	--_co-mobilenav__clr-bg-title: var(--clr-max);
-	--_co-mobilenav__clr-bg: var(--clr-neutral-800);
-	--_co-mobilenav__clr-bg-backdrop : rgb(0 0 0 / .2);
+	--_co-mobnav__clr-border: var(--clr-border-subtle);
+	--_co-mobnav__clr-txt: var(--clr-txt);
+	--_co-mobnav__clr-icn: var(--clr-txt);
+	--_co-mobnav__clr-btn-bg: var(--clr-bg-raised);
+	--_co-mobnav__clr-container-bg: var(--clr-bg);
+	--_co-mobnav__clr-backdrop-bg: rgb(0 0 0 / .2);
+
+	--_co-mobnav__clr-title-icn: var(--clr-txt-inverse);
+	--_co-mobnav__clr-title-txt: var(--clr-txt-inverse);
+	--_co-mobnav__clr-title-border: var(--_co-mobnav__clr-border);
+	--_co-mobnav__clr-title-bg: var(--clr-bg-inverse);
 }
 .mobilenav__container {
 	display: none;
@@ -1819,9 +1823,9 @@ td.cal-entry { /* Daten mit Eintrag */
 	z-index: 100;
 	inline-size: 100%;
 	padding-block-end: 1.5em;
-	background-color: var(--_co-mobilenav__clr-bg, #333);
+	background-color: var(--_co-mobnav__clr-container-bg, #333);
 	box-shadow: var(--shadow-md);
-	overflow: hidden;
+	overflow-x: clip;
 }
 
 .mobilenav__container :is(input, button):focus {
@@ -1839,7 +1843,7 @@ td.cal-entry { /* Daten mit Eintrag */
 	block-size: 100%;
 	inline-size: 100%;
 	margin: 0;
-	background-color: var(--_co-mobilenav__clr-bg-backdrop);
+	background-color: var(--_co-mobnav__clr-backdrop-bg);
 }
 .mobilenav-box {
 	inline-size: 100%;
@@ -1855,20 +1859,18 @@ td.cal-entry { /* Daten mit Eintrag */
 }
 
 .govis-menu-node-item {
-	position: relative;
+	display: flex;
 	margin: 0;
-	border-block-end: 1px solid var(--_co-mobilenav__clr-border, #555);
+	border-block-end: 1px solid var(--_co-mobnav__clr-border, #555);
 }
 .govis-menu-node-item.title,
 .govis-menu-node-item > a {
-	position: relative;
 	inline-size: 100%;
 	overflow: hidden;
-	position: relative;
 	margin: 0;
 	padding: 1em .75em 1em var(--_inline-offset, 3%);
 	list-style-type: none;
-	color: var(--_co-mobilenav__clr-txt, #fff);
+	color: var(--_co-mobnav__clr-txt, #fff);
 	white-space: nowrap;
 	text-overflow: ellipsis;
 	text-decoration: none;
@@ -1879,35 +1881,40 @@ td.cal-entry { /* Daten mit Eintrag */
 .govis-menu-node-item > a:is(:hover, :focus) {
 	text-decoration: none;
 }
-.govis-menu-node-item.folder > a {
-	padding-inline-end: 25%;
-}
 .govis-menu-node-item > ul {
 	position: relative;
 	z-index: 1;
 }
-
 .title .govis-menu-node-controller {
 	inset-inline-start: 0;
 	inset-block-start: 0;
 	inset-inline-end: inherit;
 }
 
-.mobilenav-current-pagetitle a {
-	display: flex;
-	padding-inline-end: 3%;
-	text-transform: uppercase;
-	letter-spacing: 2px;
-	white-space: normal;
-	background-color: var(--_co-mobilenav__clr-bg-title, #000);
-}
-.mobilenav-current-pagetitle a .icon {
-	margin-inline-end: .5em;
-	transition: transform 0.2s 0s;
-	transform: translateX(0) scale(1.5);
-}
-.mobilenav-current-pagetitle a:is(:hover, :focus) .icon {
-	transform: translateX(-.25em) scale(1.5);
+/* Mobilenav Title/Backlink */
+.mobilenav-current-pagetitle {
+	border-block-end-color: var(--_co-mobnav__clr-title-border, #555);
+
+	a:any-link {
+		display: flex;
+		padding-inline-end: 3%;
+		text-transform: uppercase;
+		letter-spacing: 2px;
+		white-space: normal;
+		color: var(--_co-mobnav__clr-title-txt, #fff);
+		background-color: var(--_co-mobnav__clr-title-bg, #000);
+
+		&:is(:hover, :focus) .icon {
+			transform: translateX(-.25em) scale(1.5);
+		}
+
+		> .icon {
+			margin-inline-end: .5em;
+			color: var(--_co-mobnav__clr-title-icn, #fff);
+			transition: transform 0.2s 0s;
+			transform: translateX(0) scale(1.5);
+		}
+	}
 }
 
 /* =expander */
@@ -1915,20 +1922,17 @@ td.cal-entry { /* Daten mit Eintrag */
 	display: none;
 }
 .govis-menu-node-controller {
+	flex: none;
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	position: absolute;
-	inset-block-start: 0;
-	inset-inline-end: 0;
-	inline-size: calc(3% + 54px);
-	block-size: 100%;
+	inline-size: calc(var(--_inline-offset, 3%) + 54px);
 	border: 0;
 	border-block-start: 1px solid transparent;
 	cursor: pointer;
 	font-size: var(--fontsize-400);
 	text-align: center;
-	background-color: var(--_co-mobilenav__clr-btn, #625d5b);
+	background-color: var(--_co-mobnav__clr-btn-bg, #625d5b);
 	border-radius: 0;
 }
 .govis-menu-node-controller .icon {
@@ -1938,7 +1942,7 @@ td.cal-entry { /* Daten mit Eintrag */
 	stroke-width: 0;
 	stroke: currentColor;
 	fill: currentColor;
-	color: var(--_co-mobilenav__clr-icn, #fff);
+	color: var(--_co-mobnav__clr-icn, #fff);
 	transform: rotate(0deg) scale(1.5);
 	transition: transform .2s ease;
 }
@@ -2157,7 +2161,7 @@ td.cal-entry { /* Daten mit Eintrag */
 	--_search-section-spacing: .5em;
 	display: flex;
 
-	&.co-search__section--entity-selector, {
+	&.co-search__section--entity-selector {
 		gap: var(--_search-section-spacing);
 	}
 	&.co-search__section--exactmatch {

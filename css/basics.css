@@ -41,7 +41,7 @@
 	/* Semantics */
 	--clr-min: var(--color-neutral-min);
 	--clr-max: var(--color-neutral-max);
-	--clr-txt: var(--clr-neutral-900);
+	--clr-txt: var(--color-neutral-900);
 	--clr-txt-subtle: var(--color-neutral-800);
 	--clr-txt-muted: var(--color-neutral-600);
 	--clr-txt-inverse: var(--color-neutral-200);
@@ -74,9 +74,9 @@
 		--clr-border: var(--color-neutral-400);
 		--clr-border-subtle: var(--color-neutral-500);
 		--clr-border-muted: var(--color-neutral-700);
-		--clr-bg: var(--color-neutral-min);
+		--clr-bg: var(--color-neutral-max);
 		--clr-bg-subtle: var(--color-neutral-800);
-		--clr-bg-raised: var(--color-neutral-700, hotpink);
+		--clr-bg-raised: var(--color-neutral-700);
 		--clr-bg-inverse: var(--color-neutral-200);
 	}
 
@@ -462,8 +462,8 @@ a img {
 	z-index: 10;
 	padding: .5em 1em;
 	text-decoration: none;
-	color: var(--clr-min);
-	background-color: var(--clr-max);
+	color: var(--clr-txt-inverse);
+	background-color: var(--clr-bg-inverse);
 }
 .skiplinks__link:is(:focus, :active) {
 	inset-block-start: 1.5em;
@@ -1447,12 +1447,11 @@ th > *:last-child, td > *:last-child,
 
 .grid {
 	--_column-count: 1;
-	--_column-gap: 1.875em; /* 30/16 */
-	--_row-gap: 1.5em;
+	--_gap: 1.875em; /* 30/16 */
 	display: grid;
 	grid-template-columns: repeat(var(--_column-count, 1), 1fr);
-	column-gap: var(--_column-gap);
-	row-gap: var(--_row-gap);
+	column-gap: var(--_column-gap, var(--_gap));
+	row-gap: var(--_row-gap, var(--_gap));
 }
 
 @media (width >= 32.5em) { /* 520/16 */
